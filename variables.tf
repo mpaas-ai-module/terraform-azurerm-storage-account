@@ -132,6 +132,11 @@ variable "private_endpoint_subnet_id" {
 
 }
 variable "private_connection_resource_id" {
+  # Unused by this module — the endpoint targets the resource this
+  # module creates. Defaulted so callers can stop passing it; delete
+  # once none do.
+  default = null
+
   type        = string
   description = "The ID of the Private Link Enabled Remote Resource which this Private Endpoint should be connected to."
 
